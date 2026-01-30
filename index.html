@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VANGUARD | Tactical OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Design Tokens */
+        --color-primary: #1A73E8;
+        --color-bg-panel: rgba(10, 10, 10, 0.85);
+        --color-neon-cyan: #06b6d4;
+        --color-neon-amber: #f59e0b;
+        --color-neon-red: #ef4444;
+      }
+      body {
+        font-family: 'Rajdhani', sans-serif;
+        background-color: #020617;
+        color: #e2e8f0;
+        overflow: hidden; /* App-like feel */
+      }
+      .font-mono-tech {
+        font-family: 'Orbitron', monospace; /* Updated to Orbitron per specs */
+        letter-spacing: 0.05em;
+      }
+      .text-primary {
+        color: var(--color-primary);
+      }
+      .bg-primary {
+        background-color: var(--color-primary);
+      }
+      .border-primary {
+        border-color: var(--color-primary);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Tactical Textures */
+      .bg-grid-pattern {
+        background-image: linear-gradient(rgba(26, 115, 232, 0.05) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(26, 115, 232, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .bg-hex-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 0l4 7h-8l4-7zm0 24l-4-7h8l-4 7zm12-12l-7 4v-8l7 4zM0 12l7-4v8l-7-4z' fill='%231A73E8' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+      /* Grit & Noise Shader Simulation */
+      .bg-noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        opacity: 0.04;
+        pointer-events: none;
+        z-index: 9998;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        mix-blend-mode: overlay;
+      }
+      .scanline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.4) 51%);
+        background-size: 100% 3px;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.15;
+      }
+      .vignette {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.8) 100%);
+         pointer-events: none;
+         z-index: 9997;
+      }
+      
+      /* HUD Shapes */
+      .clip-corner-tl { clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px); }
+      .clip-corner-br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+      .clip-angled { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+      
+      /* Animations */
+      @keyframes rotate-y {
+        0% { transform: rotateY(0deg); }
+        100% { transform: rotateY(360deg); }
+      }
+      .animate-spin-slow {
+        animation: rotate-y 12s linear infinite;
+      }
+      @keyframes scan {
+        0% { top: 0%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+      .animate-scan {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--color-primary);
+        box-shadow: 0 0 10px var(--color-primary);
+        animation: scan 3s linear infinite;
+      }
+      
+      /* Custom Scrollbar for inner elements */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(10, 10, 10, 0.5);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <div class="vignette"></div>
+    <div class="bg-noise"></div>
+    <div class="scanline"></div>
+  </body>
+</html>

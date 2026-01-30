@@ -1,0 +1,7 @@
+{
+  "name": "VANGUARD: Tactical Super-App",
+  "description": "A high-tech, military-grade tactical super-app featuring a MW3-style armory, curated AI ballistics assistant, and secure marketplace.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
